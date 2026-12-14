@@ -700,6 +700,13 @@
     .team-grid{grid-template-columns:1fr 1fr}
     .pay-row{align-items:flex-start}
   }
+
+  /* ── ONE SCROLLING PAGE ── */
+  .sec,.sec.on{display:block;animation:none;padding:64px 0;border-top:1px solid var(--border);scroll-margin-top:72px}
+  .content>.sec:first-child{border-top:none;padding-top:0}
+  .nav{cursor:pointer}
+  @media (max-width:768px){.sec,.sec.on{padding:44px 0;scroll-margin-top:70px}}
+  .gst{font-size:14px;font-weight:500;color:var(--text3);letter-spacing:0;font-family:'DM Mono',monospace;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -714,7 +721,7 @@
     </div>
   </div>
   <div class="mob-overlay" id="mobOverlay" onclick="toggleSidebar()"></div>
-  <div class="mob-section-hint" id="sectionHint">01 · Project Overview</div>
+  <div class="mob-section-hint" id="sectionHint">01 · Design Direction</div>
 
   <nav class="sidebar">
     <div class="sb-logo">
@@ -722,23 +729,23 @@
       <div><div class="logo-text">Troopod</div><div class="logo-sub">TravelOCar · SOW 2026</div></div>
     </div>
     <div class="sb-group">Overview</div>
-    <div class="nav on" onclick="show('welcome',this)"><span class="nav-n">01</span>Project Overview</div>
-    <div class="nav" onclick="show('brief',this)"><span class="nav-n">02</span>Understanding the Brief</div>
-    <div class="nav" onclick="show('design',this)"><span class="nav-n">03</span>Design Direction</div>
+    <div class="nav on" data-sec="design"><span class="nav-n">01</span>Design Direction</div>
+    <div class="nav" data-sec="welcome"><span class="nav-n">02</span>Project Overview</div>
+    <div class="nav" data-sec="brief"><span class="nav-n">03</span>Understanding the Brief</div>
     <div class="sb-group">Scope</div>
-    <div class="nav" onclick="show('scope',this)"><span class="nav-n">04</span>Scope of Work</div>
-    <div class="nav" onclick="show('indicap',this)"><span class="nav-n">05</span>Indicap Integration</div>
-    <div class="nav" onclick="show('templates',this)"><span class="nav-n">06</span>Templates</div>
-    <div class="nav" onclick="show('deliverables',this)"><span class="nav-n">07</span>Deliverables</div>
+    <div class="nav" data-sec="scope"><span class="nav-n">04</span>Scope of Work</div>
+    <div class="nav" data-sec="indicap"><span class="nav-n">05</span>Indicap Integration</div>
+    <div class="nav" data-sec="templates"><span class="nav-n">06</span>Templates</div>
+    <div class="nav" data-sec="deliverables"><span class="nav-n">07</span>Deliverables</div>
     <div class="sb-group">Execution</div>
-    <div class="nav" onclick="show('team',this)"><span class="nav-n">08</span>Team &amp; Resources</div>
-    <div class="nav" onclick="show('timeline',this)"><span class="nav-n">09</span>Timeline &amp; Milestones</div>
-    <div class="nav" onclick="show('revisions',this)"><span class="nav-n">10</span>Revision Policy</div>
+    <div class="nav" data-sec="team"><span class="nav-n">08</span>Team &amp; Resources</div>
+    <div class="nav" data-sec="timeline"><span class="nav-n">09</span>Timeline &amp; Milestones</div>
+    <div class="nav" data-sec="revisions"><span class="nav-n">10</span>Revision Policy</div>
     <div class="sb-group">Commercial</div>
-    <div class="nav" onclick="show('commercials',this)"><span class="nav-n">11</span>Commercials</div>
-    <div class="nav" onclick="show('assets',this)"><span class="nav-n">12</span>Assets Required</div>
-    <div class="nav" onclick="show('nextsteps',this)"><span class="nav-n">13</span>Next Steps</div>
-    <div class="nav" onclick="show('tnc',this)"><span class="nav-n">14</span>Terms &amp; Conditions</div>
+    <div class="nav" data-sec="commercials"><span class="nav-n">11</span>Commercials</div>
+    <div class="nav" data-sec="assets"><span class="nav-n">12</span>Assets Required</div>
+    <div class="nav" data-sec="nextsteps"><span class="nav-n">13</span>Next Steps</div>
+    <div class="nav" data-sec="tnc"><span class="nav-n">14</span>Terms &amp; Conditions</div>
     <div class="sb-ft"><div class="sb-pill"><div class="dot"></div>TravelOCar × Troopod</div></div>
   </nav>
 
@@ -753,10 +760,22 @@
 
     <div class="content">
 
-      <!-- 01 OVERVIEW -->
-      <div class="sec on" id="welcome">
+      <!-- 01 DESIGN -->
+      <div class="sec on" id="design">
         <div class="co"><span class="co-t">Troopod</span><span class="co-x">×</span><img src="img/travelocar-logo-white.png" alt="TravelOCar"></div>
-        <div class="eye">01 · Project Overview</div>
+        <div class="eye">01 · Design Direction</div>
+        <h1>The <em>proposed homepage</em></h1>
+        <p class="lede">Screen recordings of the homepage concept on desktop and mobile, from the booking bar at the top through the fleet, corporate services, proof of scale, the app-like booking flow and the FAQ.</p>
+        <div class="vids">
+          <div><div class="vid"><video src="media/travelocar-redesign.mp4" poster="media/poster.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Desktop</p></div>
+          <div><div class="phone"><video src="media/travelocar-redesign-mobile.mp4" poster="media/poster-mobile.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Mobile</p></div>
+        </div>
+        <div class="note"><strong>Concept only.</strong> Client logos, figures, team, testimonials and photos shown are placeholders. They are replaced with TravelOCar's real content during design.</div>
+      </div>
+
+      <!-- 02 OVERVIEW -->
+      <div class="sec" id="welcome">
+        <div class="eye">02 · Project Overview</div>
         <h1>Revamping TravelOCar's website into <em>an app-like booking experience</em></h1>
         <p class="lede">This document is Troopod's proposal for the TravelOCar website revamp. It covers how we read the brief, the design direction, the scope of work, the Indicap integration, templates, team, timeline, revision policy and commercials.</p>
 
@@ -790,9 +809,9 @@
         </div>
       </div>
 
-      <!-- 02 BRIEF -->
+      <!-- 03 BRIEF -->
       <div class="sec" id="brief">
-        <div class="eye">02 · Understanding the Brief</div>
+        <div class="eye">03 · Understanding the Brief</div>
         <h1>The brief, and <em>how we read it</em></h1>
         <p class="lede">Here is our reading of what TravelOCar needs from the revamp, so there are no surprises later.</p>
         <div class="mlbl">Brief objectives (our read)</div>
@@ -802,18 +821,6 @@
         <div class="scope-item"><div class="scope-num">04</div><div class="scope-body"><div class="st">An app-like booking experience on mobile</div><div class="sd">Riders should be able to pick a service, enter pickup details, see a live price, pay and get a confirmation without leaving the site.</div></div></div>
         <div class="scope-item"><div class="scope-num">05</div><div class="scope-body"><div class="st">Keep the brand, lose the taxi look</div><div class="sd">The design stays in TravelOCar's current logo and brand, without the black-and-yellow taxi feel. The amber in the logo is used as an accent, not the base.</div></div></div>
         <div class="scope-item"><div class="scope-num">06</div><div class="scope-body"><div class="st">Build on what already works</div><div class="sd">Indicap already handles bookings, pricing and operations. The revamp connects to it through its existing APIs rather than replacing it.</div></div></div>
-      </div>
-
-      <!-- 03 DESIGN -->
-      <div class="sec" id="design">
-        <div class="eye">03 · Design Direction</div>
-        <h1>The <em>proposed homepage</em></h1>
-        <p class="lede">Screen recordings of the homepage concept on desktop and mobile, from the booking bar at the top through the fleet, corporate services, proof of scale, the app-like booking flow and the FAQ.</p>
-        <div class="vids">
-          <div><div class="vid"><video src="media/travelocar-redesign.mp4" poster="media/poster.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Desktop</p></div>
-          <div><div class="phone"><video src="media/travelocar-redesign-mobile.mp4" poster="media/poster-mobile.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Mobile</p></div>
-        </div>
-        <div class="note"><strong>Concept only.</strong> Client logos, figures, team, testimonials and photos shown are placeholders. They are replaced with TravelOCar's real content during design.</div>
       </div>
 
       <!-- 04 SCOPE -->
@@ -948,14 +955,14 @@
       <div class="sec" id="commercials">
         <div class="eye">11 · Commercials</div>
         <h1>Clear, <em>upfront pricing</em></h1>
-        <p class="lede">One price for the revamp, an optional monthly retainer, and per-item rates for creatives.</p>
+        <p class="lede">One price for the revamp, an optional monthly retainer, and per-item rates for creatives. All prices exclude GST, which is added at 18%.</p>
         <div class="pricing-wrap">
           <div class="price-card rec">
             <div class="price-tag">Core</div>
             <div class="price-head"><div class="price-type">One-time</div><div class="price-name">Website revamp</div><div class="price-sub">Design + frontend + Indicap integration</div></div>
             <div class="price-body">
-              <div class="price-amount">₹2,00,000</div>
-              <div class="price-breakdown">Up to 4 templates · desktop + mobile</div>
+              <div class="price-amount">₹2,00,000 <span class="gst">+ GST</span></div>
+              <div class="price-breakdown">Excl. 18% GST · up to 4 templates · desktop + mobile</div>
               <div class="price-item"><i class="ph-bold ph-check ck"></i>UI/UX design of up to 4 templates</div>
               <div class="price-item"><i class="ph-bold ph-check ck"></i>Custom frontend development, likely React</div>
               <div class="price-item"><i class="ph-bold ph-check ck"></i>Booking flow connected to Indicap's APIs</div>
@@ -967,8 +974,8 @@
           <div class="price-card">
             <div class="price-head"><div class="price-type">Optional · per month</div><div class="price-name">Technical maintenance retainer</div><div class="price-sub">After launch</div></div>
             <div class="price-body">
-              <div class="price-amount">₹25,000</div>
-              <div class="price-breakdown">Per month</div>
+              <div class="price-amount">₹25,000 <span class="gst">+ GST</span></div>
+              <div class="price-breakdown">Per month · excl. 18% GST</div>
               <div class="price-item"><i class="ph-bold ph-check ck"></i>Ongoing technical maintenance of the website after launch</div>
               <div class="card-body" style="margin-top:10px">Applies only if TravelOCar would like Troopod to handle the technical side of the website after launch.</div>
             </div>
@@ -976,17 +983,16 @@
         </div>
         <div class="mlbl">Images and creatives</div>
         <div class="card">
-          <div class="card-body" style="margin-bottom:6px">Not included in the revamp. Billed separately, as needed.</div>
-          <div class="pay-row"><div class="pay-label">Image</div><div class="pay-amount">₹1,500 <span class="pay-unit">per image</span></div></div>
-          <div class="pay-row"><div class="pay-label">Video</div><div class="pay-amount">₹3,000 <span class="pay-unit">per video</span></div></div>
+          <div class="card-body" style="margin-bottom:6px">Not included in the revamp. Billed separately, as needed. Rates exclude 18% GST.</div>
+          <div class="pay-row"><div class="pay-label">Image</div><div class="pay-amount">₹1,500 <span class="pay-unit">per image + GST</span></div></div>
+          <div class="pay-row"><div class="pay-label">Video</div><div class="pay-amount">₹3,000 <span class="pay-unit">per video + GST</span></div></div>
         </div>
         <div class="mlbl">Payment terms</div>
         <div class="card">
-          <div class="pay-row"><div><div class="pay-label">Advance</div><div class="pay-sub">On sign-off, to begin work</div></div><div class="pay-amount">50% · ₹1,00,000</div></div>
-          <div class="pay-row"><div><div class="pay-label">Balance</div><div class="pay-sub">On go-live</div></div><div class="pay-amount">50% · ₹1,00,000</div></div>
+          <div class="pay-row"><div><div class="pay-label">Advance</div><div class="pay-sub">On sign-off, to begin work</div></div><div class="pay-amount">50% · ₹1,00,000 <span class="pay-unit">+ GST</span></div></div>
+          <div class="pay-row"><div><div class="pay-label">Balance</div><div class="pay-sub">On go-live</div></div><div class="pay-amount">50% · ₹1,00,000 <span class="pay-unit">+ GST</span></div></div>
         </div>
-        <div class="mlbl">GST note</div>
-        <div class="card"><div class="card-body">All prices above are exclusive of GST (18%). GST is added to the invoice as applicable.</div></div>
+        <div class="note" style="margin-top:22px"><strong>GST is extra.</strong> All prices in this proposal exclude GST. 18% GST is added to every invoice: the revamp, both payment instalments, the retainer and any images or videos.</div>
       </div>
 
       <!-- 12 ASSETS -->
@@ -1015,7 +1021,7 @@
         <h1>Let's get <em>this moving</em></h1>
         <p class="lede">Once the engagement is confirmed, this is the order of actions to start Week 1 on schedule.</p>
         <div class="card">
-          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">01</div><div class="ns-body"><div class="nt">Sign-off and advance</div><div class="nd">Sign-off on this proposal and the 50% advance. Work begins the next business day.</div></div><div class="ns-own">TravelOCar</div></div>
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">01</div><div class="ns-body"><div class="nt">Sign-off and advance</div><div class="nd">Sign-off on this proposal and the 50% advance (plus GST). Work begins the next business day.</div></div><div class="ns-own">TravelOCar</div></div>
           <div class="ns-item"><div class="ns-num">02</div><div class="ns-body"><div class="nt">Share the Indicap API documentation</div><div class="nd">TravelOCar's IT team shares the Indicap API documentation so our tech lead can plan the integration.</div></div><div class="ns-own">TravelOCar</div></div>
           <div class="ns-item"><div class="ns-num">03</div><div class="ns-body"><div class="nt">Kickoff call</div><div class="nd">Brief alignment, the 4 templates, the booking flow, assets and access.</div></div><div class="ns-own">Both teams</div></div>
           <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">04</div><div class="ns-body"><div class="nt">Week 1 design begins</div><div class="nd">Troopod starts the template designs and shares the first round for feedback.</div></div><div class="ns-own">Troopod</div></div>
@@ -1062,27 +1068,34 @@
 </div>
 
 <script>
-  const sectionNames={welcome:'01 · Project Overview',brief:'02 · Understanding the Brief',design:'03 · Design Direction',scope:'04 · Scope of Work',indicap:'05 · Indicap Integration',templates:'06 · Templates',deliverables:'07 · Deliverables',team:'08 · Team & Resources',timeline:'09 · Timeline & Milestones',revisions:'10 · Revision Policy',commercials:'11 · Commercials',assets:'12 · Assets Required',nextsteps:'13 · Next Steps',tnc:'14 · Terms & Conditions'};
-  function show(id,el){
-    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
-    document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
-    document.getElementById(id).classList.add('on');
-    if(el)el.classList.add('on');
-    window.scrollTo(0,0);
-    const hint=document.getElementById('sectionHint'); if(hint)hint.textContent=sectionNames[id]||'';
-    document.querySelector('.sidebar').classList.remove('open');
-    document.getElementById('mobOverlay').classList.remove('open');
-    history.replaceState(null,'','#'+id);
-  }
-  function toggleSidebar(){document.querySelector('.sidebar').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open');}
   const T=[
     ["Template 1","Home",["Booking bar for local, airport and outstation trips","Fleet, corporate services and proof of scale","Testimonials, app-like booking steps and FAQ"]],
     ["Template 2","Corporate Car Rental",["Corporate services and account benefits","Sample monthly trip report and key figures","Proposal request form and certifications","City pages: Mumbai, Delhi, Pune, Chennai, Bangalore"]],
     ["Template 3","Services",["Car rental, outstation, airport transfer and employee transportation pages","Fleet options and booking bar per service","Service-specific FAQs and inquiry"]],
     ["Template 4","About Us, Contact Us and Blog",["About Us: company story, team and certifications","Contact Us: phone, WhatsApp and inquiry form","Blog: article listing and article page"]]];
   document.getElementById('tpl').innerHTML=T.map(t=>'<div class="card"><div class="card-label">'+t[0]+'</div><div class="card-title">'+t[1]+'</div><ul class="tl-list">'+t[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
-  const start=location.hash.slice(1);
-  if(start&&document.getElementById(start)){const nav=[...document.querySelectorAll('.nav')].find(n=>n.getAttribute('onclick').includes("'"+start+"'"));show(start,nav);}
+
+  const navs=[...document.querySelectorAll('.nav[data-sec]')];
+  const hint=document.getElementById('sectionHint');
+  function setActive(id){
+    navs.forEach(n=>n.classList.toggle('on',n.dataset.sec===id));
+    const sec=document.getElementById(id); if(hint&&sec)hint.textContent=sec.querySelector('.eye').textContent;
+  }
+  function toggleSidebar(){document.querySelector('.sidebar').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open');}
+  navs.forEach(n=>n.addEventListener('click',()=>{
+    const sec=document.getElementById(n.dataset.sec);
+    sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    history.replaceState(null,'','#'+n.dataset.sec); setActive(n.dataset.sec);
+    document.querySelector('.sidebar').classList.remove('open'); document.getElementById('mobOverlay').classList.remove('open');
+  }));
+  const secs=[...document.querySelectorAll('.sec')];
+  function spy(){
+    const y=innerHeight*0.3; let cur=secs[0].id;
+    for(const s of secs){ if(s.getBoundingClientRect().top<=y) cur=s.id; }
+    if((innerHeight+scrollY)>=document.documentElement.scrollHeight-4) cur=secs[secs.length-1].id;
+    setActive(cur);
+  }
+  addEventListener('scroll',spy,{passive:true}); spy();
 </script>
 </body>
 </html>
