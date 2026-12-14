@@ -50,11 +50,20 @@ a{color:var(--ac2)}
 .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;color:var(--mu);font-size:14px}
 .meta strong{color:var(--ink);font-weight:500}
 </style>
-<header class="hero"><div class="w">
+<header class="hero"><div class="w hero-grid"><div class="hero-copy">
 <div class="co"><b>Troopod</b><span>×</span><img src="img/travelocar-logo-white.png" alt="TravelOCar"></div>
 <h1>Website revamp proposal for TravelOCar</h1>
 <p class="lede">A custom-built website for TravelOCar that gives corporate buyers and personal riders their own clear path: corporate teams to a proposal request, riders to a booking in a few taps. This document covers the design direction, the scope of work, the templates included and the commercials.</p>
 <div class="meta"><span>Prepared by <strong>Troopod</strong></span><span>For <strong>TravelOCar</strong></span><span>Date <strong>December 2026</strong></span></div>
+</div>
+<aside class="glance" aria-label="At a glance">
+<p class="lb">At a glance</p>
+<div class="gl-row"><span class="gl-k">Templates</span><span class="gl-v">Up to 4</span></div>
+<div class="gl-row"><span class="gl-k">Timeline</span><span class="gl-v">2 weeks</span></div>
+<div class="gl-row"><span class="gl-k">Website revamp</span><span class="gl-v">₹2,00,000</span></div>
+<div class="gl-row"><span class="gl-k">Maintenance</span><span class="gl-v">₹25,000<small>/mo, optional</small></span></div>
+<a class="gl-cta" href="#commercials">See commercials</a>
+</aside>
 </div></header>
 
 <style>
@@ -215,5 +224,91 @@ const T=[
 ["Template 4","About Us, Contact Us and Blog",["About Us: company story, team and certifications","Contact Us: phone, WhatsApp and inquiry form","Blog: article listing and article page"]]];
 document.getElementById('tpl').innerHTML=T.map(t=>'<div class="card"><span class="n">'+t[0]+'</span><h3>'+t[1]+'</h3><ul>'+t[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
 }</script>
+<style>
+/* at a glance */
+.glance{background:linear-gradient(180deg,rgba(139,107,247,.12),var(--s1) 70%);border:1px solid var(--ln);border-radius:16px;padding:22px 24px;margin-top:36px}
+.glance .lb{margin-bottom:6px}
+.gl-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--ln)}
+.gl-row:first-of-type{border-top:0}
+.gl-k{color:var(--mu);font-size:14px}
+.gl-v{font:500 18px "DM Mono",monospace;text-align:right}
+.gl-v small{display:block;font:400 12px "DM Sans",sans-serif;color:var(--mu)}
+.gl-cta{display:block;margin-top:14px;text-align:center;padding:11px 16px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.gl-cta:hover{background:#7B5CF5}
+
+/* desktop */
+@media(min-width:1200px){
+  .w{max-width:1360px;padding:0 48px}
+  .top .w{height:68px}
+  .nav{gap:26px}
+  .nav a{font-size:15px}
+  html{scroll-padding-top:80px}
+  .hero{padding:110px 0 100px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,.6fr);gap:72px;align-items:center}
+  .hero h1{font-size:clamp(52px,4.4vw,72px)}
+  .hero .lede{font-size:19px}
+  .glance{margin-top:0;padding:30px 32px}
+  .gl-v{font-size:21px}
+  .sec{padding:112px 0}
+  h2{font-size:clamp(36px,3.2vw,50px)}
+  h3{font-size:20px}
+  .lede{font-size:19px;max-width:70ch}
+  .vids{grid-template-columns:minmax(0,1fr) 320px;gap:40px;margin-top:44px}
+  .grid,.tpl,.price,.steps{gap:20px;margin-top:44px}
+  .card{padding:28px 30px}
+  .card ul,.pc ul{font-size:16px}
+  .tpl{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .price{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc{padding:36px}
+  .amt{font-size:52px}
+  .tline{gap:20px}
+  .end{padding:64px 0 80px}
+}
+
+/* tablet */
+@media(max-width:1199px) and (min-width:761px){
+  .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tpl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .glance{max-width:520px}
+}
+
+/* mobile */
+@media(max-width:760px){
+  .w{padding:0 18px}
+  .top{position:sticky}
+  .top .w{height:54px;gap:14px}
+  .nav{gap:16px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:18px}
+  .nav a{font-size:13px}
+  html{scroll-padding-top:62px}
+  .hero{padding:44px 0 44px}
+  .co{gap:10px;margin-bottom:28px}
+  .co img{height:22px}
+  .co b{font-size:17px}
+  .co span{font-size:16px}
+  .hero h1{font-size:34px}
+  .lede{font-size:16px}
+  .meta{gap:6px 18px;font-size:13px}
+  .glance{padding:18px 18px;margin-top:28px}
+  .gl-v{font-size:16px}
+  .sec{padding:56px 0}
+  h2{font-size:27px}
+  .grid,.tpl,.price,.steps{gap:12px;margin-top:26px}
+  .card{padding:18px 20px}
+  .card ul,.pc ul{font-size:15px}
+  .tpl h3{min-height:0}
+  .vids{gap:18px;margin-top:24px}
+  .vids>div:last-child{max-width:230px}
+  .phone{border-radius:28px;padding:8px}
+  .phone video{border-radius:20px}
+  .pc{padding:22px 20px}
+  .amt{font-size:36px;margin:14px 0 4px}
+  .mini{padding:14px 14px}
+  .mr{font-size:13px}
+  .end{padding:40px 0 48px}
+  .end .w{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
 </body>
 </html>
