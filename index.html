@@ -238,7 +238,7 @@ document.getElementById('tpl').innerHTML=T.map(t=>'<div class="card"><span class
 
 /* desktop */
 @media(min-width:1200px){
-  .w{max-width:1360px;padding:0 48px}
+  .w{max-width:1760px;padding:0 clamp(40px,4vw,80px)}
   .top .w{height:68px}
   .nav{gap:26px}
   .nav a{font-size:15px}
@@ -252,8 +252,8 @@ document.getElementById('tpl').innerHTML=T.map(t=>'<div class="card"><span class
   .sec{padding:112px 0}
   h2{font-size:clamp(36px,3.2vw,50px)}
   h3{font-size:20px}
-  .lede{font-size:19px;max-width:70ch}
-  .vids{grid-template-columns:minmax(0,1fr) 320px;gap:40px;margin-top:44px}
+  .lede{font-size:19px;max-width:80ch}
+  .vids{grid-template-columns:minmax(0,1fr) clamp(300px,19vw,380px);gap:48px;margin-top:44px}
   .grid,.tpl,.price,.steps{gap:20px;margin-top:44px}
   .card{padding:28px 30px}
   .card ul,.pc ul{font-size:16px}
