@@ -707,6 +707,18 @@
   .nav{cursor:pointer}
   @media (max-width:768px){.sec,.sec.on{padding:44px 0;scroll-margin-top:70px}}
   .gst{font-size:14px;font-weight:500;color:var(--text3);letter-spacing:0;font-family:'DM Mono',monospace;vertical-align:middle}
+
+  .deck{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,rgba(139,107,247,.14),var(--bg2) 70%);border:1px solid var(--accent-border);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+  .deck:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .deck-ic{width:44px;height:44px;border-radius:12px;background:var(--accent-dim);border:1px solid var(--accent-border);display:grid;place-items:center;font-size:22px;color:var(--accent-lt);flex-shrink:0}
+  .deck-txt{display:flex;flex-direction:column;min-width:0}
+  .deck-t{font-size:16px;font-weight:600}
+  .deck-d{font-size:13.5px;color:var(--text2)}
+  .deck-go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;white-space:nowrap}
+  .sb-deck{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--text2);text-decoration:none;font-size:13px}
+  .sb-deck:hover{color:var(--accent-lt)}
+  .sb-deck i:last-child{margin-left:auto;font-size:12px}
+  @media (max-width:768px){.deck{flex-wrap:wrap}.deck-go{margin-left:0}}
 </style>
 </head>
 <body>
@@ -746,7 +758,7 @@
     <div class="nav" data-sec="assets"><span class="nav-n">12</span>Assets Required</div>
     <div class="nav" data-sec="nextsteps"><span class="nav-n">13</span>Next Steps</div>
     <div class="nav" data-sec="tnc"><span class="nav-n">14</span>Terms &amp; Conditions</div>
-    <div class="sb-ft"><div class="sb-pill"><div class="dot"></div>TravelOCar × Troopod</div></div>
+    <div class="sb-ft"><a class="sb-deck" href="https://troopoddeck.pages.dev/" target="_blank" rel="noopener"><i class="ph ph-presentation-chart"></i>Troopod deck<i class="ph-bold ph-arrow-up-right"></i></a><div class="sb-pill"><div class="dot"></div>TravelOCar × Troopod</div></div>
   </nav>
 
   <div class="main">
@@ -782,7 +794,7 @@
         <div class="mlbl">Engagement at a glance</div>
         <div class="metric-grid">
           <div class="metric"><div class="m-n">4</div><div class="m-l">Templates (desktop + mobile)</div></div>
-          <div class="metric"><div class="m-n">2 wks</div><div class="m-l">Design + build, subject to approvals</div></div>
+          <div class="metric"><div class="m-n">3 wks</div><div class="m-l">2 design + 1 build, subject to approvals</div></div>
           <div class="metric"><div class="m-n">3</div><div class="m-l">Design feedback rounds</div></div>
           <div class="metric"><div class="m-n">Indicap</div><div class="m-l">Booking via existing APIs</div></div>
         </div>
@@ -807,6 +819,13 @@
         <div class="card card-accent">
           <div class="card-body">TravelOCar's subscription-based <strong style="color:var(--text)">Indicap</strong> system keeps running the core booking engine, pricing logic and operations. Troopod does not build a backend. We design the experience, build the frontend and connect it to Indicap through its APIs.</div>
         </div>
+
+        <div class="mlbl">See our work</div>
+        <a class="deck" href="https://troopoddeck.pages.dev/" target="_blank" rel="noopener">
+          <span class="deck-ic"><i class="ph ph-presentation-chart"></i></span>
+          <span class="deck-txt"><span class="deck-t">Troopod for Brands</span><span class="deck-d">Our deck, with the brands we've worked with and what we built for them.</span></span>
+          <span class="deck-go">Open the deck <i class="ph-bold ph-arrow-up-right"></i></span>
+        </a>
       </div>
 
       <!-- 03 BRIEF -->
@@ -915,13 +934,14 @@
       <!-- 09 TIMELINE -->
       <div class="sec" id="timeline">
         <div class="eye">09 · Timeline &amp; Milestones</div>
-        <h1>Two weeks, <em>design then development</em></h1>
+        <h1>Three weeks: <em>two for design, one for development</em></h1>
         <p class="lede">Each week moves forward once the previous step is approved, so the timeline is subject to approvals.</p>
         <div class="card">
-          <div class="tl-item" style="padding-top:4px;"><div class="tl-left"><div class="tl-week">Week 1</div><div class="tl-dur">Design</div></div><div class="tl-body"><div class="tt">Design: all 4 templates</div><div class="td">Desktop and mobile designs for all 4 templates, 3 feedback rounds with the TravelOCar team, then final sign-off.</div><div class="tl-tags"><span class="tl-tag">Kickoff</span><span class="tl-tag">3 feedback rounds</span><span class="tl-tag">Design sign-off</span></div></div></div>
-          <div class="tl-item" style="border-bottom:none;padding-bottom:4px;"><div class="tl-left"><div class="tl-week">Week 2</div><div class="tl-dur">Development</div></div><div class="tl-body"><div class="tt">Build, integrate, test, launch</div><div class="td">Frontend build of the approved templates, Indicap API integration, security configuration, staging review and launch.</div><div class="tl-tags"><span class="tl-tag">Frontend build</span><span class="tl-tag">Indicap integration</span><span class="tl-tag">Staging review</span><span class="tl-tag">Launch</span></div></div></div>
+          <div class="tl-item" style="padding-top:4px;"><div class="tl-left"><div class="tl-week">Week 1</div><div class="tl-dur">Design</div></div><div class="tl-body"><div class="tt">Design: all 4 templates</div><div class="td">Kickoff, then desktop and mobile designs for all 4 templates, with feedback rounds 1 and 2 from the TravelOCar team.</div><div class="tl-tags"><span class="tl-tag">Kickoff</span><span class="tl-tag">Round 1</span><span class="tl-tag">Round 2</span></div></div></div>
+          <div class="tl-item"><div class="tl-left"><div class="tl-week">Week 2</div><div class="tl-dur">Design</div></div><div class="tl-body"><div class="tt">Refine and sign off</div><div class="td">Revisions from round 2, feedback round 3, then final design sign-off. Indicap API documentation reviewed for the build.</div><div class="tl-tags"><span class="tl-tag">Round 3</span><span class="tl-tag">Design sign-off</span><span class="tl-tag">API review</span></div></div></div>
+          <div class="tl-item" style="border-bottom:none;padding-bottom:4px;"><div class="tl-left"><div class="tl-week">Week 3</div><div class="tl-dur">Development</div></div><div class="tl-body"><div class="tt">Build, integrate, test, launch</div><div class="td">Frontend build of the approved templates, Indicap API integration, security configuration, staging review and launch.</div><div class="tl-tags"><span class="tl-tag">Frontend build</span><span class="tl-tag">Indicap integration</span><span class="tl-tag">Staging review</span><span class="tl-tag">Launch</span></div></div></div>
         </div>
-        <div class="note"><strong>Subject to approvals.</strong> The 2-week timeline depends on timely approvals at each step and on the Indicap API documentation being available before development begins.</div>
+        <div class="note"><strong>Subject to approvals.</strong> The 3-week timeline depends on timely approvals at each step and on the Indicap API documentation being available before development begins.</div>
       </div>
 
       <!-- 10 REVISIONS -->
@@ -1026,7 +1046,7 @@
           <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">04</div><div class="ns-body"><div class="nt">Week 1 design begins</div><div class="nd">Troopod starts the template designs and shares the first round for feedback.</div></div><div class="ns-own">Troopod</div></div>
         </div>
         <div class="mlbl">Questions or additions</div>
-        <div class="card card-accent"><div class="card-body">If any part of this proposal needs clarification or changes, reach out directly. We're happy to walk through it on a call before sign-off.<br><br><span style="color:var(--text3)">Troopod contact:</span> <a href="mailto:prayrit.k@pushstart.in">prayrit.k@pushstart.in</a></div></div>
+        <div class="card card-accent"><div class="card-body">If any part of this proposal needs clarification or changes, reach out directly. We're happy to walk through it on a call before sign-off.<br><br><span style="color:var(--text3)">Troopod contact:</span> <a href="mailto:prayrit.k@pushstart.in">prayrit.k@pushstart.in</a><br><span style="color:var(--text3)">Our work:</span> <a href="https://troopoddeck.pages.dev/" target="_blank" rel="noopener">troopoddeck.pages.dev</a></div></div>
       </div>
 
       <!-- 14 TNC -->
