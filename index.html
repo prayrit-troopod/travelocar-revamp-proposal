@@ -1,314 +1,1088 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>TravelOCar website revamp proposal</title>
-<meta name="claude:search" content="A draft proposal from Troopod to TravelOCar for a custom website revamp. It shows a screen recording of the redesign concept, the scope of work, up to four templates, a timeline, and commercials for the build, maintenance retainer and creatives. Dark theme with purple accents, like an agency pitch document.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark">
+<title>Troopod × TravelOCar · Website Revamp SOW</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <style>
-:root{--bg:#0A0A0C;--s1:#121216;--s2:#18181E;--ln:#26262E;--ink:#F2F1F6;--mu:#9C9AA8;--ac:#8B6BF7;--ac2:#B9A6FF;--tc:#F2A93B;color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1;font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(26px,3.4vw,38px)}
-h3{font-size:18px;line-height:1.3}
-p{margin:0}
-a{color:var(--ac2)}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.lb{font:500 13px/1.4 "DM Mono",monospace;color:var(--ac2)}
-.sec{padding:72px 0;border-top:1px solid var(--ln)}
-.lede{color:var(--mu);max-width:64ch;margin-top:14px;font-size:17px}
-.ph{border:1.5px dashed #4A4458;border-radius:10px;padding:12px 14px;color:#8C86A0;font-size:14px;background:rgba(139,107,247,.04)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root {
+    --bg: #0B0B0D;
+    --bg2: #111116;
+    --bg3: #18181F;
+    --bg4: #1F1F28;
+    --accent: #8B6BF7;
+    --accent2: #7B5CF5;
+    --accent-lt: #B49CFB;
+    --accent-dim: rgba(139,107,247,0.08);
+    --accent-border: rgba(139,107,247,0.22);
+    --accent-glow: rgba(139,107,247,0.18);
+    --green: #4FD18B;
+    --green-dim: rgba(79,209,139,0.1);
+    --amber: #E8A23D;
+    --amber-dim: rgba(232,162,61,0.1);
+    --text: #F2F2F4;
+    --text2: #8E8EA0;
+    --text3: #50505C;
+    --border: rgba(255,255,255,0.055);
+    --border2: rgba(255,255,255,0.1);
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(800px 500px at 85% -5%, rgba(139,107,247,0.13), transparent 60%),
+      radial-gradient(600px 400px at -10% 100%, rgba(123,92,245,0.08), transparent 55%);
+  }
+  .shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 236px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    background: rgba(13,13,18,0.7);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .sb-logo {
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .logo-ic {
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+    box-shadow: 0 0 20px var(--accent-glow);
+    flex-shrink: 0;
+  }
+  .logo-text { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+  .logo-sub { font-size: 11px; color: var(--text3); margin-top: 1px; font-family: 'DM Mono', monospace; }
+  .sb-group {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    padding: 20px 20px 7px;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--text2);
+    border-left: 2px solid transparent;
+    transition: all .15s;
+    user-select: none;
+  }
+  .nav:hover { color: var(--text); background: rgba(255,255,255,0.025); }
+  .nav.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-dim); }
+  .nav-n { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); width: 18px; flex-shrink: 0; }
+  .nav.on .nav-n { color: var(--accent); }
+  .sb-ft {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .sb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ── MAIN ── */
+  .main { margin-left: 236px; flex: 1; min-width: 0; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 56px;
+    background: rgba(11,11,13,0.75);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-title { font-size: 14px; font-weight: 500; }
+  .topbar-meta { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--amber-dim);
+    border: 1px solid rgba(232,162,61,0.28);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--amber);
+    font-weight: 500;
+  }
+  .status-pill .dot { background: var(--amber); }
+
+  .content { padding: 60px 56px 100px; max-width: 900px; margin: 0 auto; }
+  .sec { display: none; animation: fade .5s cubic-bezier(.2,.7,.3,1) both; }
+  .sec.on { display: block; }
+  @keyframes fade { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+  /* ── TYPOGRAPHY ── */
+  .eye {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.9px;
+    line-height: 1.14;
+    margin-bottom: 14px;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--accent-lt), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lede {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.75;
+    max-width: 650px;
+    margin-bottom: 36px;
+  }
+  .mlbl {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    margin: 32px 0 14px;
+  }
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 10px;
+  }
+  .card-accent {
+    background: var(--accent-dim);
+    border-color: var(--accent-border);
+  }
+  .card-label { font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 7px; }
+  .card-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .card-body { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+  /* ── GRID ── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* ── STAT BLOCKS ── */
+  .stat-row { display: flex; gap: 36px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .stat .n { font-size: 32px; font-weight: 600; letter-spacing: -0.8px; color: var(--accent); }
+  .stat .l { font-size: 12.5px; color: var(--text3); margin-top: 4px; }
+
+  /* ── PRODUCT TAG CHIPS ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 6px 13px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .chip .ic { color: var(--accent); font-size: 14px; }
+
+  /* ── SCOPE ROWS ── */
+  .scope-item {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .scope-item:last-child { border-bottom: none; }
+  .scope-num {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .scope-body .st { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+  .scope-body .sd { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
+  .scope-body .tag { display: inline-block; margin-top: 8px; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 6px; padding: 3px 9px; }
+  .scope-body .tag-green { color: var(--green); background: var(--green-dim); border-color: rgba(79,209,139,0.22); }
+
+  /* ── TIMELINE ── */
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-left { width: 90px; flex-shrink: 0; }
+  .tl-week { font-size: 11.5px; font-family: 'DM Mono', monospace; color: var(--accent); font-weight: 500; }
+  .tl-dur { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .tl-body .tt { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .tl-body .td { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tl-tag {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text3);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+  }
+
+  /* ── REVISION TABLE ── */
+  .rev-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  .rev-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border2);
+    background: var(--bg3);
+  }
+  .rev-table th:first-child { border-radius: 9px 0 0 0; }
+  .rev-table th:last-child { border-radius: 0 9px 0 0; }
+  .rev-table td {
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .rev-table tr:last-child td { border-bottom: none; }
+  .rev-table td:first-child { color: var(--text); font-weight: 500; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 2px 9px;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(79,209,139,0.22); }
+  .badge-acc { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-border); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(232,162,61,0.22); }
+
+  /* ── PRICING ── */
+  .pricing-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0; }
+  .price-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+  }
+  .price-card.rec { border-color: var(--accent-border); background: linear-gradient(160deg, rgba(139,107,247,0.06) 0%, var(--bg2) 60%); }
+  .price-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-tag {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 3px 9px;
+  }
+  .price-type { font-size: 11px; color: var(--accent); font-family: 'DM Mono', monospace; font-weight: 500; margin-bottom: 5px; letter-spacing: .8px; text-transform: uppercase; }
+  .price-name { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+  .price-sub { font-size: 12.5px; color: var(--text3); }
+  .price-body { padding: 18px 20px; }
+  .price-amount { font-size: 32px; font-weight: 600; color: var(--accent); letter-spacing: -0.8px; margin-bottom: 4px; }
+  .price-breakdown { font-size: 12.5px; color: var(--text3); margin-bottom: 14px; font-family: 'DM Mono', monospace; }
+  .price-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .price-item .ck { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+
+  /* ── TEAM GRID ── */
+  .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .team-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .team-ic {
+    width: 40px; height: 40px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin: 0 auto 10px;
+  }
+  .team-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .team-role { font-size: 11.5px; color: var(--accent); font-family: 'DM Mono', monospace; }
+  .team-resp { font-size: 12px; color: var(--text3); margin-top: 5px; line-height: 1.5; }
+
+  /* ── DELIVERABLES ── */
+  .del-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .del-item:last-child { border-bottom: none; }
+  .del-ic {
+    width: 34px; height: 34px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .del-body .dt { font-size: 14.5px; font-weight: 600; margin-bottom: 3px; }
+  .del-body .dd { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── ASSETS ── */
+  .asset-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text2);
+  }
+  .asset-item:last-child { border-bottom: none; }
+  .asset-item .bullet { color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+  .asset-item strong { color: var(--text); }
+
+  /* ── NEXT STEPS ── */
+  .ns-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ns-item:last-child { border-bottom: none; }
+  .ns-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+  .ns-body .nt { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .ns-body .nd { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .ns-own { margin-left: auto; font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; border: 1px solid var(--border); background: var(--bg3); border-radius: 6px; padding: 3px 9px; flex-shrink: 0; white-space: nowrap; }
+
+  /* ── FRAMEWORK SECTIONS ── */
+  .fw-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .fw-row:last-child { border-bottom: none; }
+  .fw-order {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent-lt);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 7px;
+    padding: 3px 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .fw-body .ft { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .fw-body .fd { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── PAYMENT ── */
+  .pay-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pay-row:last-child { border-bottom: none; }
+  .pay-label { font-size: 14px; font-weight: 500; }
+  .pay-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .pay-amount { font-size: 18px; font-weight: 600; color: var(--accent); font-family: 'DM Mono', monospace; }
+
+  /* ── MOBILE NAV ── */
+  .mob-bar {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    background: rgba(11,11,13,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mob-logo { display: flex; align-items: center; gap: 10px; }
+  .mob-logo-ic { width: 28px; height: 28px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .mob-logo-t { font-size: 14px; font-weight: 600; }
+  .mob-logo-s { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .hamburger { background: none; border: 1px solid var(--border2); border-radius: 8px; cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .hamburger span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; transition: all .2s; }
+  .mob-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 149; backdrop-filter: blur(2px); }
+  .mob-overlay.open { display: block; }
+  .sidebar.open { transform: translateX(0) !important; }
+
+  /* ── MOBILE BOTTOM HINT ── */
+  .mob-section-hint {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    z-index: 50;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .mob-bar { display: flex; }
+    .mob-section-hint { display: block; }
+
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform .25s cubic-bezier(.2,.7,.3,1);
+      width: 280px;
+      z-index: 150;
+      top: 0;
+      left: 0;
+      right: auto;
+      bottom: 0;
+      height: 100vh;
+    }
+
+    .main { margin-left: 0; padding-top: 60px; }
+
+    .topbar { display: none; }
+
+    .content { padding: 28px 18px 100px; margin: 0 auto; }
+
+    h1 { font-size: 24px; letter-spacing: -0.5px; line-height: 1.2; }
+
+    .lede { font-size: 14.5px; }
+
+    .g2, .g3, .g4 { grid-template-columns: 1fr; }
+
+    .pricing-wrap { grid-template-columns: 1fr; }
+
+    .team-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Metric boxes 2x2 on mobile */
+    .metric-grid { grid-template-columns: 1fr 1fr !important; }
+
+    /* Table scroll on mobile */
+    .rev-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .rev-table { min-width: 560px; }
+
+    /* Timeline adjustments */
+    .tl-item { flex-direction: column; gap: 6px; }
+    .tl-left { width: auto; }
+
+    /* Scope items */
+    .scope-item { gap: 12px; }
+    .scope-num { width: 26px; height: 26px; font-size: 11px; flex-shrink: 0; }
+
+    /* Chips wrap */
+    .chips { gap: 6px; }
+    .chip { font-size: 12px; padding: 5px 10px; }
+
+    /* Cards */
+    .card { padding: 16px 16px; }
+
+    /* Fw rows */
+    .fw-row { flex-direction: column; gap: 6px; }
+    .fw-order { width: fit-content; }
+
+    /* Payment rows */
+    .pay-row { flex-wrap: wrap; gap: 4px; }
+    .pay-amount { font-size: 16px; }
+
+    /* Del items */
+    .del-item { gap: 10px; }
+
+    /* Asset items */
+    .asset-item { font-size: 13px; }
+
+    /* Next steps */
+    .ns-item { flex-wrap: wrap; gap: 8px; }
+    .ns-own { margin-left: 0; }
+
+    /* Team cards */
+    .team-card { padding: 14px 12px; }
+    .team-ic { width: 36px; height: 36px; font-size: 16px; }
+    .team-name { font-size: 12px; }
+    .team-role { font-size: 10px; }
+    .team-resp { font-size: 11px; }
+
+    .sb-ft { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    h1 { font-size: 21px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .metric-grid { grid-template-columns: 1fr 1fr !important; }
+  }
+
+  /* ── TRAVELOCAR ADDITIONS ── */
+  .co{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .co-t{font-weight:600;font-size:17px;letter-spacing:-.3px}
+  .co-x{color:var(--text3);font-size:18px}
+  .co img{height:24px;width:auto}
+  .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+  .metric{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px 18px;text-align:center}
+  .m-n{font-size:36px;font-weight:700;letter-spacing:-1.2px;color:var(--accent);font-family:'DM Mono',monospace;line-height:1}
+  .m-l{font-size:12.5px;color:var(--text3);margin-top:8px;font-weight:500}
+  .chip .ic{color:var(--accent);font-size:16px}
+  .vids{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:center;margin-top:6px}
+  .vid{border-radius:14px;overflow:hidden;border:1px solid var(--border2);background:#000;box-shadow:0 30px 80px -30px rgba(139,107,247,.35)}
+  .vid video{display:block;width:100%;height:auto}
+  .phone{border-radius:32px;padding:9px;background:#1C1C22;border:1px solid #33333D;box-shadow:0 30px 80px -30px rgba(139,107,247,.35)}
+  .phone video{display:block;width:100%;height:auto;border-radius:23px}
+  .vl{margin-top:10px;text-align:center;color:var(--text3);font:500 11.5px 'DM Mono',monospace}
+  .note{margin-top:18px;padding:13px 16px;background:var(--amber-dim);border:1px solid rgba(232,162,61,0.24);border-radius:10px;font-size:13.5px;color:var(--amber);line-height:1.65}
+  .note strong{color:var(--amber)}
+  .x-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text2)}
+  .x-row:last-child{border-bottom:none}
+  .x-row i{color:var(--amber);font-size:17px;flex-shrink:0;margin-top:2px}
+  .x-row strong{color:var(--text)}
+  .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+  .fstep{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 14px;position:relative}
+  .fstep:not(:last-child)::after{content:"";position:absolute;top:50%;right:-10px;width:10px;height:2px;background:var(--accent-border)}
+  .fs-n{font:500 11px 'DM Mono',monospace;color:var(--accent)}
+  .fstep i{display:block;font-size:24px;color:var(--accent-lt);margin:10px 0 8px}
+  .fs-t{font-size:14px;font-weight:600;line-height:1.3}
+  .fs-d{font-size:12px;color:var(--text3);margin-top:4px;line-height:1.5}
+  .feas{display:flex;gap:14px;align-items:flex-start}
+  .feas>i{font-size:26px;flex-shrink:0}
+  .tl-list{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--text2)}
+  .tl-list li{margin:5px 0}
+  .tl-list li::marker{color:var(--accent)}
+  .team-grid{grid-template-columns:repeat(4,1fr)}
+  .team-ic{font-size:19px;color:var(--accent-lt)}
+  .del-ic{font-size:18px;color:var(--accent-lt)}
+  .pay-unit{font-size:12px;color:var(--text3);font-weight:400}
+  .pricing-wrap{align-items:stretch}
+  .card-body a{color:var(--accent-lt)}
+  .asset-item .bullet{font-size:13px;margin-top:4px}
+  .price-item .ck{font-size:14px;margin-top:3px}
+
+  /* wide desktop: use the space */
+  @media (min-width:1200px){
+    .content{max-width:1240px;padding:64px clamp(48px,4vw,80px) 110px}
+    .topbar{padding:14px clamp(48px,4vw,80px)}
+    h1{font-size:44px}
+    .lede{font-size:17px;max-width:760px}
+    .card-body,.scope-body .sd,.del-body .dd,.ns-body .nd,.tl-body .td,.price-item,.asset-item,.x-row{font-size:14.5px}
+    .vids{grid-template-columns:minmax(0,1fr) 280px;gap:32px}
+  }
+  @media (min-width:1600px){
+    .content{max-width:1400px}
+  }
+  /* tablet */
+  @media (max-width:1100px) and (min-width:769px){
+    .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .fstep:nth-child(3)::after{display:none}
+    .metric-grid{grid-template-columns:repeat(2,1fr)}
+    .team-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  /* phone */
+  @media (max-width:768px){
+    .co{margin-bottom:24px}
+    .co img{height:20px}
+    .m-n{font-size:28px}
+    .vids{grid-template-columns:1fr;gap:18px}
+    .vids>div:last-child{max-width:230px;margin:0 auto;width:100%}
+    .flow{grid-template-columns:1fr 1fr;gap:8px}
+    .fstep::after{display:none}
+    .fstep{padding:14px 12px}
+    .team-grid{grid-template-columns:1fr 1fr}
+    .pay-row{align-items:flex-start}
+  }
 </style>
 </head>
 <body>
+<div class="shell">
+  <div class="mob-bar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="mob-logo">
+        <div class="mob-logo-ic">T</div>
+        <div><div class="mob-logo-t">Troopod</div><div class="mob-logo-s">TravelOCar · SOW 2026</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="mob-overlay" id="mobOverlay" onclick="toggleSidebar()"></div>
+  <div class="mob-section-hint" id="sectionHint">01 · Project Overview</div>
 
-<style>
-.top{position:sticky;top:0;z-index:5;background:rgba(10,10,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
-.top .w{display:flex;align-items:center;gap:20px;height:60px}
-.top b{flex:none;font-weight:700;letter-spacing:-.01em}
-.nav{display:flex;gap:18px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-.nav a{flex:none;color:var(--mu);text-decoration:none;font-size:14px}
-.nav a:hover{color:var(--ink)}
-@media(max-width:900px){.top{position:static}}
-</style>
-<div class="top"><div class="w"><b>Troopod</b><nav class="nav scroll">
-<a href="#design">Design</a><a href="#scope">Scope</a><a href="#templates">Templates</a><a href="#timeline">Timeline</a><a href="#commercials">Commercials</a><a href="#next">Next steps</a></nav></div></div>
+  <nav class="sidebar">
+    <div class="sb-logo">
+      <div class="logo-ic">T</div>
+      <div><div class="logo-text">Troopod</div><div class="logo-sub">TravelOCar · SOW 2026</div></div>
+    </div>
+    <div class="sb-group">Overview</div>
+    <div class="nav on" onclick="show('welcome',this)"><span class="nav-n">01</span>Project Overview</div>
+    <div class="nav" onclick="show('brief',this)"><span class="nav-n">02</span>Understanding the Brief</div>
+    <div class="nav" onclick="show('design',this)"><span class="nav-n">03</span>Design Direction</div>
+    <div class="sb-group">Scope</div>
+    <div class="nav" onclick="show('scope',this)"><span class="nav-n">04</span>Scope of Work</div>
+    <div class="nav" onclick="show('indicap',this)"><span class="nav-n">05</span>Indicap Integration</div>
+    <div class="nav" onclick="show('templates',this)"><span class="nav-n">06</span>Templates</div>
+    <div class="nav" onclick="show('deliverables',this)"><span class="nav-n">07</span>Deliverables</div>
+    <div class="sb-group">Execution</div>
+    <div class="nav" onclick="show('team',this)"><span class="nav-n">08</span>Team &amp; Resources</div>
+    <div class="nav" onclick="show('timeline',this)"><span class="nav-n">09</span>Timeline &amp; Milestones</div>
+    <div class="nav" onclick="show('revisions',this)"><span class="nav-n">10</span>Revision Policy</div>
+    <div class="sb-group">Commercial</div>
+    <div class="nav" onclick="show('commercials',this)"><span class="nav-n">11</span>Commercials</div>
+    <div class="nav" onclick="show('assets',this)"><span class="nav-n">12</span>Assets Required</div>
+    <div class="nav" onclick="show('nextsteps',this)"><span class="nav-n">13</span>Next Steps</div>
+    <div class="nav" onclick="show('tnc',this)"><span class="nav-n">14</span>Terms &amp; Conditions</div>
+    <div class="sb-ft"><div class="sb-pill"><div class="dot"></div>TravelOCar × Troopod</div></div>
+  </nav>
 
-<style>
-.hero{padding:72px 0 64px;background:radial-gradient(900px 420px at 85% 0%,rgba(139,107,247,.18),transparent 70%)}
-.co{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px}
-.co img{height:30px;width:auto}
-.co span{color:var(--mu);font-size:20px}
-.co b{font-size:22px}
-.hero h1{font-size:clamp(34px,5vw,54px);max-width:16ch}
-.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;color:var(--mu);font-size:14px}
-.meta strong{color:var(--ink);font-weight:500}
-</style>
-<header class="hero"><div class="w hero-grid"><div class="hero-copy">
-<div class="co"><b>Troopod</b><span>×</span><img src="img/travelocar-logo-white.png" alt="TravelOCar"></div>
-<h1>Website revamp proposal for TravelOCar</h1>
-<p class="lede">A custom-built website for TravelOCar that gives corporate buyers and personal riders their own clear path: corporate teams to a proposal request, riders to a booking in a few taps. This document covers the design direction, the scope of work, the templates included and the commercials.</p>
-<div class="meta"><span>Prepared by <strong>Troopod</strong></span><span>For <strong>TravelOCar</strong></span><span>Date <strong>December 2026</strong></span></div>
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">TravelOCar · Website Revamp</div>
+        <div class="topbar-meta">Scope of Work · Design, Frontend &amp; Indicap Integration · December 2026</div>
+      </div>
+      <div class="status-pill"><div class="dot"></div>Awaiting Sign-off</div>
+    </div>
+
+    <div class="content">
+
+      <!-- 01 OVERVIEW -->
+      <div class="sec on" id="welcome">
+        <div class="co"><span class="co-t">Troopod</span><span class="co-x">×</span><img src="img/travelocar-logo-white.png" alt="TravelOCar"></div>
+        <div class="eye">01 · Project Overview</div>
+        <h1>Revamping TravelOCar's website into <em>an app-like booking experience</em></h1>
+        <p class="lede">This document is Troopod's proposal for the TravelOCar website revamp. It covers how we read the brief, the design direction, the scope of work, the Indicap integration, templates, team, timeline, revision policy and commercials.</p>
+
+        <div class="mlbl">Engagement at a glance</div>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-n">4</div><div class="m-l">Templates (desktop + mobile)</div></div>
+          <div class="metric"><div class="m-n">2 wks</div><div class="m-l">Design + build, subject to approvals</div></div>
+          <div class="metric"><div class="m-n">3</div><div class="m-l">Design feedback rounds</div></div>
+          <div class="metric"><div class="m-n">Indicap</div><div class="m-l">Booking via existing APIs</div></div>
+        </div>
+
+        <div class="mlbl">Templates in scope</div>
+        <div class="chips">
+          <div class="chip"><i class="ph ph-house ic"></i>Home</div>
+          <div class="chip"><i class="ph ph-buildings ic"></i>Corporate Car Rental</div>
+          <div class="chip"><i class="ph ph-car-profile ic"></i>Services</div>
+          <div class="chip"><i class="ph ph-info ic"></i>About Us, Contact Us &amp; Blog</div>
+        </div>
+
+        <div class="mlbl">What we are building</div>
+        <div class="g2">
+          <div class="card"><div class="card-label">Design</div><div class="card-title">UI/UX for up to 4 templates</div><div class="card-body">Mobile-first layouts in TravelOCar's current logo and brand, with separate journeys for corporate clients and riders.</div></div>
+          <div class="card"><div class="card-label">Frontend</div><div class="card-title">A fast, app-like frontend</div><div class="card-body">Custom build, likely in React, so booking on mobile feels like using an app. Existing page URLs are carried over.</div></div>
+          <div class="card"><div class="card-label">Integration</div><div class="card-title">Booking through Indicap's APIs</div><div class="card-body">Service selection, pickup details, live prices, online payment and confirmation, all pulled from and pushed to Indicap.</div></div>
+          <div class="card"><div class="card-label">Security</div><div class="card-title">Secure by default</div><div class="card-body">Security configuration of the website, spam protection on forms and secure handling of inquiry and booking data.</div></div>
+        </div>
+
+        <div class="mlbl">What stays the same</div>
+        <div class="card card-accent">
+          <div class="card-body">TravelOCar's subscription-based <strong style="color:var(--text)">Indicap</strong> system keeps running the core booking engine, pricing logic and operations. Troopod does not build a backend. We design the experience, build the frontend and connect it to Indicap through its APIs.</div>
+        </div>
+      </div>
+
+      <!-- 02 BRIEF -->
+      <div class="sec" id="brief">
+        <div class="eye">02 · Understanding the Brief</div>
+        <h1>The brief, and <em>how we read it</em></h1>
+        <p class="lede">Here is our reading of what TravelOCar needs from the revamp, so there are no surprises later.</p>
+        <div class="mlbl">Brief objectives (our read)</div>
+        <div class="scope-item"><div class="scope-num">01</div><div class="scope-body"><div class="st">Win back corporate inquiries</div><div class="sd">Corporate inquiries have dropped and the current site doesn't look the part. The new site needs a trustworthy, corporate feel, with a clear path from a corporate visitor to a proposal request.</div></div></div>
+        <div class="scope-item"><div class="scope-num">02</div><div class="scope-body"><div class="st">Show credibility up front</div><div class="sd">Client logos, testimonials, certifications, company history and the team should do the convincing, on the homepage and the corporate page.</div></div></div>
+        <div class="scope-item"><div class="scope-num">03</div><div class="scope-body"><div class="st">Two journeys, one site</div><div class="sd">Corporate buyers and personal riders get their own clear paths: corporate teams to a proposal request, riders to a booking in a few taps.</div></div></div>
+        <div class="scope-item"><div class="scope-num">04</div><div class="scope-body"><div class="st">An app-like booking experience on mobile</div><div class="sd">Riders should be able to pick a service, enter pickup details, see a live price, pay and get a confirmation without leaving the site.</div></div></div>
+        <div class="scope-item"><div class="scope-num">05</div><div class="scope-body"><div class="st">Keep the brand, lose the taxi look</div><div class="sd">The design stays in TravelOCar's current logo and brand, without the black-and-yellow taxi feel. The amber in the logo is used as an accent, not the base.</div></div></div>
+        <div class="scope-item"><div class="scope-num">06</div><div class="scope-body"><div class="st">Build on what already works</div><div class="sd">Indicap already handles bookings, pricing and operations. The revamp connects to it through its existing APIs rather than replacing it.</div></div></div>
+      </div>
+
+      <!-- 03 DESIGN -->
+      <div class="sec" id="design">
+        <div class="eye">03 · Design Direction</div>
+        <h1>The <em>proposed homepage</em></h1>
+        <p class="lede">Screen recordings of the homepage concept on desktop and mobile, from the booking bar at the top through the fleet, corporate services, proof of scale, the app-like booking flow and the FAQ.</p>
+        <div class="vids">
+          <div><div class="vid"><video src="media/travelocar-redesign.mp4" poster="media/poster.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Desktop</p></div>
+          <div><div class="phone"><video src="media/travelocar-redesign-mobile.mp4" poster="media/poster-mobile.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Mobile</p></div>
+        </div>
+        <div class="note"><strong>Concept only.</strong> Client logos, figures, team, testimonials and photos shown are placeholders. They are replaced with TravelOCar's real content during design.</div>
+      </div>
+
+      <!-- 04 SCOPE -->
+      <div class="sec" id="scope">
+        <div class="eye">04 · Scope of Work</div>
+        <h1>What we <em>design, build and connect</em></h1>
+        <p class="lede">We design the experience, build a fast frontend and connect it to Indicap. The backend stays with Indicap.</p>
+        <div class="mlbl">Design</div>
+        <div class="card">
+          <div class="scope-item" style="padding-top:4px;border-bottom:none;padding-bottom:4px;"><div class="scope-num">01</div><div class="scope-body"><div class="st">UI/UX design: up to 4 templates</div><div class="sd">Desktop and mobile designs for every template, in TravelOCar's current logo and brand. Separate journeys for corporate clients and riders. Mobile-first layouts.</div></div></div>
+        </div>
+        <div class="mlbl">Development</div>
+        <div class="card">
+          <div class="scope-item" style="padding-top:4px;"><div class="scope-num">02</div><div class="scope-body"><div class="st">Fast, custom frontend</div><div class="sd">A custom build of the approved templates, likely in React for an app-like mobile experience. Existing page URLs carried over. Tested across browsers and devices.</div></div></div>
+          <div class="scope-item"><div class="scope-num">03</div><div class="scope-body"><div class="st">Indicap API integration</div><div class="sd">The website's booking flow pulls data from and pushes data to Indicap's APIs: services, pickup details, live prices, online payment and booking confirmation.</div><span class="tag">See section 05</span></div></div>
+          <div class="scope-item" style="border-bottom:none;padding-bottom:4px;"><div class="scope-num">04</div><div class="scope-body"><div class="st">Security configuration</div><div class="sd">Security configuration of the website, spam protection on forms and secure handling of inquiry and booking data.</div></div></div>
+        </div>
+        <div class="mlbl">Not included</div>
+        <div class="card">
+          <div class="x-row"><i class="ph ph-x-circle"></i><span><strong>Backend development.</strong> The booking engine, pricing logic and operations stay on Indicap.</span></div>
+          <div class="x-row"><i class="ph ph-x-circle"></i><span><strong>New APIs.</strong> All functionality is built within the scope of Indicap's API documentation. No new API is developed.</span></div>
+          <div class="x-row"><i class="ph ph-x-circle"></i><span><strong>Images and creatives.</strong> Billed separately at the rates in Commercials (section 11).</span></div>
+        </div>
+      </div>
+
+      <!-- 05 INDICAP -->
+      <div class="sec" id="indicap">
+        <div class="eye">05 · Indicap Integration</div>
+        <h1>Indicap runs the engine. <em>We build what riders see.</em></h1>
+        <p class="lede">TravelOCar's subscription-based Indicap system already handles the core booking engine, pricing logic and operations. Our job is the UI/UX, the frontend and the connection to Indicap through its APIs.</p>
+
+        <div class="mlbl">Who does what</div>
+        <div class="g2">
+          <div class="card"><div class="card-label">Indicap (existing)</div><div class="card-title">Backend</div><div class="card-body" style="line-height:2">Booking engine · Pricing logic · Operations</div></div>
+          <div class="card card-accent"><div class="card-label">Troopod</div><div class="card-title">Frontend &amp; integration</div><div class="card-body" style="line-height:2">UI/UX design · Fast frontend (likely React) · Pulling and pushing data through Indicap's APIs</div></div>
+        </div>
+
+        <div class="mlbl">Booking flow we will support</div>
+        <div class="flow">
+          <div class="fstep"><div class="fs-n">01</div><i class="ph ph-list-checks"></i><div class="fs-t">Choose a service</div><div class="fs-d">Airport transfer, at-disposal (8 hrs / 80 km) or outstation</div></div>
+          <div class="fstep"><div class="fs-n">02</div><i class="ph ph-map-pin"></i><div class="fs-t">Pickup location</div><div class="fs-d">Where the ride starts</div></div>
+          <div class="fstep"><div class="fs-n">03</div><i class="ph ph-calendar-blank"></i><div class="fs-t">Date &amp; time</div><div class="fs-d">When the ride starts</div></div>
+          <div class="fstep"><div class="fs-n">04</div><i class="ph ph-currency-inr"></i><div class="fs-t">Live price</div><div class="fs-d">Fetched from Indicap</div></div>
+          <div class="fstep"><div class="fs-n">05</div><i class="ph ph-credit-card"></i><div class="fs-t">Online payment</div><div class="fs-d">Paid on the website</div></div>
+          <div class="fstep"><div class="fs-n">06</div><i class="ph ph-seal-check"></i><div class="fs-t">Confirmation</div><div class="fs-d">Booking confirmed</div></div>
+        </div>
+
+        <div class="mlbl">Technical feasibility</div>
+        <div class="card">
+          <div class="feas"><i class="ph-fill ph-check-circle" style="color:var(--green)"></i><div><div class="card-title">No major blockers</div><div class="card-body">Our tech lead has reviewed the integration and sees no major blockers, provided the Indicap API documentation is shared by TravelOCar's IT team.</div></div></div>
+        </div>
+        <div class="note"><strong>Scope rule.</strong> All functionality is developed within the scope of Indicap's API documentation. No new API is developed. Anything the APIs don't support is out of scope.</div>
+      </div>
+
+      <!-- 06 TEMPLATES -->
+      <div class="sec" id="templates">
+        <div class="eye">06 · Templates</div>
+        <h1>Up to <em>4 templates</em></h1>
+        <p class="lede">Each template is designed once and reused across every page of that type.</p>
+        <div class="g2" id="tpl"></div>
+      </div>
+
+      <!-- 07 DELIVERABLES -->
+      <div class="sec" id="deliverables">
+        <div class="eye">07 · Deliverables</div>
+        <h1>What you <em>walk away with</em></h1>
+        <div class="card" style="margin-top:8px;">
+          <div class="del-item" style="padding-top:4px;"><div class="del-ic"><i class="ph ph-pencil-ruler"></i></div><div class="del-body"><div class="dt">Designs for all 4 templates</div><div class="dd">Desktop and mobile designs, signed off before development begins.</div></div></div>
+          <div class="del-item"><div class="del-ic"><i class="ph ph-browser"></i></div><div class="del-body"><div class="dt">A live, revamped website</div><div class="dd">The approved templates built as a fast, custom frontend, tested across browsers and devices.</div></div></div>
+          <div class="del-item"><div class="del-ic"><i class="ph ph-plugs-connected"></i></div><div class="del-body"><div class="dt">Booking flow connected to Indicap</div><div class="dd">Service selection through to booking confirmation, working against Indicap's APIs.</div></div></div>
+          <div class="del-item" style="border-bottom:none;padding-bottom:4px;"><div class="del-ic"><i class="ph ph-link"></i></div><div class="del-body"><div class="dt">Staging link before go-live</div><div class="dd">The full site shared on staging for your review and sign-off before it goes live.</div></div></div>
+        </div>
+      </div>
+
+      <!-- 08 TEAM -->
+      <div class="sec" id="team">
+        <div class="eye">08 · Team &amp; Resource Allocation</div>
+        <h1>Who's <em>working on this</em></h1>
+        <div class="team-grid" style="margin-top:8px;">
+          <div class="team-card"><div class="team-ic"><i class="ph ph-compass"></i></div><div class="team-name">Senior Product Consultant</div><div class="team-role">Strategy &amp; Direction</div><div class="team-resp">Project direction, stakeholder alignment and quality oversight.</div></div>
+          <div class="team-card"><div class="team-ic"><i class="ph ph-paint-brush"></i></div><div class="team-name">Designer</div><div class="team-role">UI / UX</div><div class="team-resp">All 4 templates, desktop and mobile. Primary design contact.</div></div>
+          <div class="team-card"><div class="team-ic"><i class="ph ph-cpu"></i></div><div class="team-name">Tech Lead</div><div class="team-role">Architecture</div><div class="team-resp">Frontend architecture, the Indicap integration and security.</div></div>
+          <div class="team-card"><div class="team-ic"><i class="ph ph-code"></i></div><div class="team-name">Developer</div><div class="team-role">Frontend</div><div class="team-resp">Template builds, booking flow, QA and staging delivery.</div></div>
+        </div>
+        <div class="mlbl">Stakeholder interaction</div>
+        <div class="g2">
+          <div class="card"><div class="card-label">From Troopod</div><div class="card-body">Status updates · Design links for each feedback round · Staging link before go-live</div></div>
+          <div class="card"><div class="card-label">From TravelOCar</div><div class="card-body">Consolidated feedback per round · Indicap API documentation from the IT team · Content and assets on schedule</div></div>
+        </div>
+      </div>
+
+      <!-- 09 TIMELINE -->
+      <div class="sec" id="timeline">
+        <div class="eye">09 · Timeline &amp; Milestones</div>
+        <h1>Two weeks, <em>design then development</em></h1>
+        <p class="lede">Each week moves forward once the previous step is approved, so the timeline is subject to approvals.</p>
+        <div class="card">
+          <div class="tl-item" style="padding-top:4px;"><div class="tl-left"><div class="tl-week">Week 1</div><div class="tl-dur">Design</div></div><div class="tl-body"><div class="tt">Design: all 4 templates</div><div class="td">Desktop and mobile designs for all 4 templates, 3 feedback rounds with the TravelOCar team, then final sign-off.</div><div class="tl-tags"><span class="tl-tag">Kickoff</span><span class="tl-tag">3 feedback rounds</span><span class="tl-tag">Design sign-off</span></div></div></div>
+          <div class="tl-item" style="border-bottom:none;padding-bottom:4px;"><div class="tl-left"><div class="tl-week">Week 2</div><div class="tl-dur">Development</div></div><div class="tl-body"><div class="tt">Build, integrate, test, launch</div><div class="td">Frontend build of the approved templates, Indicap API integration, security configuration, staging review and launch.</div><div class="tl-tags"><span class="tl-tag">Frontend build</span><span class="tl-tag">Indicap integration</span><span class="tl-tag">Staging review</span><span class="tl-tag">Launch</span></div></div></div>
+        </div>
+        <div class="note"><strong>Subject to approvals.</strong> The 2-week timeline depends on timely approvals at each step and on the Indicap API documentation being available before development begins.</div>
+      </div>
+
+      <!-- 10 REVISIONS -->
+      <div class="sec" id="revisions">
+        <div class="eye">10 · Revision Policy</div>
+        <h1>Three rounds in design, <em>freeze after sign-off</em></h1>
+        <p class="lede">Three design feedback rounds are included, plus one review on staging. All major changes happen in the design rounds.</p>
+        <div class="card card-accent">
+          <div class="card-label">The design freeze rule</div>
+          <div class="card-title">Design sign-off is the point of no return.</div>
+          <div class="card-body">All major changes (layout, sections, visual direction) must happen before the design is approved. After sign-off, only minor amends are included. Major rework after sign-off is scoped and billed separately and moves the timeline.</div>
+        </div>
+        <div class="mlbl">Review rounds</div>
+        <div class="rev-table-wrap"><table class="rev-table">
+          <thead><tr><th>Round</th><th>Stage</th><th>Scope</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Round 1</td><td>All 4 templates</td><td>Design direction, layout, hierarchy, section order, both journeys</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>Round 2</td><td>Revised templates</td><td>Changes from round 1 reviewed and refined</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>Round 3</td><td>Final design</td><td>Last refinements, then design sign-off</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>Staging review</td><td>Built site</td><td>Booking flow, mobile experience, links, copy accuracy. Minor amends only.</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>More rounds</td><td>Beyond the above</td><td>Any feedback round beyond the four above</td><td><span class="badge badge-amber">Billed separately</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="g2" style="margin-top:14px">
+          <div class="card"><div class="card-label">Minor amends (included after sign-off)</div><div class="card-body" style="line-height:2">Copy corrections · Colour tweaks within the design · Button label or link updates · Spacing refinements · Mobile fixes found in QA</div></div>
+          <div class="card"><div class="card-label" style="color:var(--amber)">Major rework (billed separately after sign-off)</div><div class="card-body" style="line-height:2">Restructuring sections · Adding new sections · Changing the visual direction · New integrations or APIs · Templates beyond the 4 scoped</div></div>
+        </div>
+      </div>
+
+      <!-- 11 COMMERCIALS -->
+      <div class="sec" id="commercials">
+        <div class="eye">11 · Commercials</div>
+        <h1>Clear, <em>upfront pricing</em></h1>
+        <p class="lede">One price for the revamp, an optional monthly retainer, and per-item rates for creatives.</p>
+        <div class="pricing-wrap">
+          <div class="price-card rec">
+            <div class="price-tag">Core</div>
+            <div class="price-head"><div class="price-type">One-time</div><div class="price-name">Website revamp</div><div class="price-sub">Design + frontend + Indicap integration</div></div>
+            <div class="price-body">
+              <div class="price-amount">₹2,00,000</div>
+              <div class="price-breakdown">Up to 4 templates · desktop + mobile</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>UI/UX design of up to 4 templates</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Custom frontend development, likely React</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Booking flow connected to Indicap's APIs</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Security configuration</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>3 design feedback rounds + staging review</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Existing page URLs carried over</div>
+            </div>
+          </div>
+          <div class="price-card">
+            <div class="price-head"><div class="price-type">Optional · per month</div><div class="price-name">Technical maintenance retainer</div><div class="price-sub">After launch</div></div>
+            <div class="price-body">
+              <div class="price-amount">₹25,000</div>
+              <div class="price-breakdown">Per month</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Ongoing technical maintenance of the website after launch</div>
+              <div class="card-body" style="margin-top:10px">Applies only if TravelOCar would like Troopod to handle the technical side of the website after launch.</div>
+            </div>
+          </div>
+        </div>
+        <div class="mlbl">Images and creatives</div>
+        <div class="card">
+          <div class="card-body" style="margin-bottom:6px">Not included in the revamp. Billed separately, as needed.</div>
+          <div class="pay-row"><div class="pay-label">Image</div><div class="pay-amount">₹1,500 <span class="pay-unit">per image</span></div></div>
+          <div class="pay-row"><div class="pay-label">Video</div><div class="pay-amount">₹3,000 <span class="pay-unit">per video</span></div></div>
+        </div>
+        <div class="mlbl">Payment terms</div>
+        <div class="card">
+          <div class="pay-row"><div><div class="pay-label">Advance</div><div class="pay-sub">On sign-off, to begin work</div></div><div class="pay-amount">50% · ₹1,00,000</div></div>
+          <div class="pay-row"><div><div class="pay-label">Balance</div><div class="pay-sub">On go-live</div></div><div class="pay-amount">50% · ₹1,00,000</div></div>
+        </div>
+        <div class="mlbl">GST note</div>
+        <div class="card"><div class="card-body">All prices above are exclusive of GST (18%). GST is added to the invoice as applicable.</div></div>
+      </div>
+
+      <!-- 12 ASSETS -->
+      <div class="sec" id="assets">
+        <div class="eye">12 · Assets Required</div>
+        <h1>What we need <em>from your side</em></h1>
+        <p class="lede">Troopod handles design, development and the integration. These are the inputs we need to start and keep momentum.</p>
+        <div class="mlbl">Required at kickoff</div>
+        <div class="card">
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Indicap API documentation:</strong> from TravelOCar's IT team, with access for testing the integration.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Brand files:</strong> logo and any brand guidelines.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Website and domain access:</strong> to carry over existing page URLs and launch the new site.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Designated reviewers:</strong> named contacts who give consolidated feedback on each round.</span></div>
+        </div>
+        <div class="mlbl">Required during design</div>
+        <div class="card">
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Credibility content:</strong> client logos, testimonials, certifications, company history and team photos or video.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Service details:</strong> services, fleet, cities and the corporate offering, for the page content.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Photos and videos:</strong> any existing fleet, team or office media. New creatives can be produced at the rates in section 11.</span></div>
+        </div>
+      </div>
+
+      <!-- 13 NEXT STEPS -->
+      <div class="sec" id="nextsteps">
+        <div class="eye">13 · Next Steps</div>
+        <h1>Let's get <em>this moving</em></h1>
+        <p class="lede">Once the engagement is confirmed, this is the order of actions to start Week 1 on schedule.</p>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">01</div><div class="ns-body"><div class="nt">Sign-off and advance</div><div class="nd">Sign-off on this proposal and the 50% advance. Work begins the next business day.</div></div><div class="ns-own">TravelOCar</div></div>
+          <div class="ns-item"><div class="ns-num">02</div><div class="ns-body"><div class="nt">Share the Indicap API documentation</div><div class="nd">TravelOCar's IT team shares the Indicap API documentation so our tech lead can plan the integration.</div></div><div class="ns-own">TravelOCar</div></div>
+          <div class="ns-item"><div class="ns-num">03</div><div class="ns-body"><div class="nt">Kickoff call</div><div class="nd">Brief alignment, the 4 templates, the booking flow, assets and access.</div></div><div class="ns-own">Both teams</div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">04</div><div class="ns-body"><div class="nt">Week 1 design begins</div><div class="nd">Troopod starts the template designs and shares the first round for feedback.</div></div><div class="ns-own">Troopod</div></div>
+        </div>
+        <div class="mlbl">Questions or additions</div>
+        <div class="card card-accent"><div class="card-body">If any part of this proposal needs clarification or changes, reach out directly. We're happy to walk through it on a call before sign-off.<br><br><span style="color:var(--text3)">Troopod contact:</span> <a href="mailto:prayrit.k@pushstart.in">prayrit.k@pushstart.in</a></div></div>
+      </div>
+
+      <!-- 14 TNC -->
+      <div class="sec" id="tnc">
+        <div class="eye">14 · Terms &amp; Conditions</div>
+        <h1>Protecting <em>both sides</em></h1>
+        <p class="lede">These terms govern the engagement between Troopod and TravelOCar. By confirming this proposal, both parties agree to the following.</p>
+        <div class="mlbl">Payment &amp; cancellation</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">01</div><div class="ns-body"><div class="nt">Advance is non-refundable</div><div class="nd">The advance is non-refundable once work has begun.</div></div></div>
+          <div class="ns-item"><div class="ns-num">02</div><div class="ns-body"><div class="nt">Cancellation mid-project</div><div class="nd">If the project is cancelled after work has begun, TravelOCar is invoiced for the work completed up to that point, pro rata against the total project value.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">03</div><div class="ns-body"><div class="nt">Payment delays</div><div class="nd">Work does not move to the next phase until the corresponding payment is received. Troopod may pause work if a payment is overdue by more than 7 business days, and timelines move accordingly.</div></div></div>
+        </div>
+        <div class="mlbl">Scope &amp; changes</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">04</div><div class="ns-body"><div class="nt">Change requests</div><div class="nd">Work outside the agreed scope (more templates, new sections after sign-off, extra feedback rounds, backend work or new APIs) is scoped and quoted separately. No out-of-scope work begins without written confirmation.</div></div></div>
+          <div class="ns-item"><div class="ns-num">05</div><div class="ns-body"><div class="nt">Design freeze</div><div class="nd">After design sign-off, no major structural or visual changes are made without a change request. Minor amends as defined in the Revision Policy are exempt.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">06</div><div class="ns-body"><div class="nt">Within the API documentation</div><div class="nd">All functionality is developed within the scope of Indicap's API documentation. No new API is developed. Features the APIs don't support are outside this engagement.</div></div></div>
+        </div>
+        <div class="mlbl">Timelines &amp; delays</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">07</div><div class="ns-body"><div class="nt">Client-side delays</div><div class="nd">Late feedback, assets, access or API documentation extend the timeline accordingly. Troopod is not responsible for missed dates caused by these delays.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">08</div><div class="ns-body"><div class="nt">Formal sign-off</div><div class="nd">A written email confirmation from TravelOCar counts as sign-off at every stage: design approval, staging approval and go-live. Verbal confirmation or silence does not.</div></div></div>
+        </div>
+        <div class="mlbl">Content, IP &amp; liability</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">09</div><div class="ns-body"><div class="nt">Client-supplied content</div><div class="nd">Troopod is not responsible for the accuracy, legality or compliance of content supplied by TravelOCar.</div></div></div>
+          <div class="ns-item"><div class="ns-num">10</div><div class="ns-body"><div class="nt">Ownership on full payment</div><div class="nd">Ownership of the designs, code and assets created for this project transfers to TravelOCar on receipt of the final payment. Until then they remain Troopod's intellectual property.</div></div></div>
+          <div class="ns-item"><div class="ns-num">11</div><div class="ns-body"><div class="nt">Portfolio rights</div><div class="nd">Troopod may feature the completed work in its portfolio and case studies unless TravelOCar asks otherwise in writing before the project begins.</div></div></div>
+          <div class="ns-item"><div class="ns-num">12</div><div class="ns-body"><div class="nt">Confidentiality</div><div class="nd">Both parties keep the terms of this engagement, including pricing and project details, confidential.</div></div></div>
+          <div class="ns-item"><div class="ns-num">13</div><div class="ns-body"><div class="nt">Third-party systems</div><div class="nd">Troopod is not responsible for outages, changes or limits in Indicap, payment providers, hosting or other third-party systems. Fixes needed because a third-party system changed after launch are quoted separately.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">14</div><div class="ns-body"><div class="nt">Limitation of liability</div><div class="nd">Troopod's total liability is limited to the fees paid for this project. Troopod is not liable for indirect, consequential or business losses.</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </div>
-<aside class="glance" aria-label="At a glance">
-<p class="lb">At a glance</p>
-<div class="gl-row"><span class="gl-k">Templates</span><span class="gl-v">Up to 4</span></div>
-<div class="gl-row"><span class="gl-k">Timeline</span><span class="gl-v">2 weeks</span></div>
-<div class="gl-row"><span class="gl-k">Website revamp</span><span class="gl-v">₹2,00,000</span></div>
-<div class="gl-row"><span class="gl-k">Maintenance</span><span class="gl-v">₹25,000<small>/mo, optional</small></span></div>
-<a class="gl-cta" href="#commercials">See commercials</a>
-</aside>
-</div></header>
 
-<style>
-.vids{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:center;margin-top:32px}
-.vid{border-radius:14px;overflow:hidden;border:1px solid var(--ln);background:#000;box-shadow:0 30px 80px -30px rgba(139,107,247,.35)}
-.vid video{display:block;width:100%;height:auto}
-.phone{border-radius:34px;padding:10px;background:#1C1C22;border:1px solid #33333D;box-shadow:0 30px 80px -30px rgba(139,107,247,.35)}
-.phone video{display:block;width:100%;height:auto;border-radius:24px}
-.vl{margin-top:10px;text-align:center;color:var(--mu);font:500 12px "DM Mono",monospace}
-.vcap{margin-top:16px;color:var(--mu);font-size:14px}
-@media(max-width:760px){.vids{grid-template-columns:1fr}.vids>div:last-child{max-width:260px;margin:0 auto}}
-</style>
-<section class="sec" id="design"><div class="w">
-<p class="lb">Design direction</p>
-<h2 style="margin-top:10px">The proposed homepage</h2>
-<p class="lede">Screen recordings of the homepage concept on desktop and mobile, from the booking bar at the top through the fleet, corporate services, proof of scale, the app-like booking flow and the FAQ.</p>
-<div class="vids">
-<div><div class="vid"><video src="media/travelocar-redesign.mp4" poster="media/poster.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Desktop</p></div>
-<div><div class="phone"><video src="media/travelocar-redesign-mobile.mp4" poster="media/poster-mobile.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div><p class="vl">Mobile</p></div>
-</div>
-<p class="vcap">Client logos, figures, team, testimonials and photos shown are placeholders.</p>
-</div></section>
-
-<style>
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
-.card{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px 24px}
-.card ul{margin:12px 0 0;padding-left:18px;color:#CFCDD8;font-size:15px}
-.card li{margin:6px 0}
-.card li::marker{color:var(--ac)}
-@media(min-width:900px){.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
-<section class="sec" id="scope"><div class="w">
-<p class="lb">Scope of work</p>
-<h2 style="margin-top:10px">What we will change and build</h2>
-<p class="lede">The revamp is a custom build. It covers design, development, security configuration and, where TravelOCar's APIs allow it, the booking engine backend.</p>
-<div class="grid four">
-<div class="card"><h3>Design</h3><ul>
-<li>Up to 4 templates in TravelOCar's current logo and brand</li>
-<li>Separate journeys for corporate clients and riders</li>
-<li>Mobile-first layouts</li></ul></div>
-<div class="card"><h3>Development</h3><ul>
-<li>Custom build of the approved templates</li>
-<li>Existing page URLs carried over</li>
-<li>Tested across browsers and devices</li></ul></div>
-<div class="card"><h3>Security</h3><ul>
-<li>Security configuration of the website</li>
-<li>Spam protection on forms</li>
-<li>Secure handling of inquiry and booking data</li></ul></div>
-<div class="card"><h3>Booking engine</h3><ul>
-<li>Backend setup for the booking engine*</li>
-<li>Website booking flow linked to it</li></ul>
-<p class="disc">*Subject to all required APIs being available.</p></div>
-</div>
-<p class="disc" style="margin-top:16px;font-size:14px">Not included: images and creatives for the website, billed separately at the rates under Commercials.</p>
-</div></section>
-
-<style>
-.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:36px}
-.n{font:500 13px "DM Mono",monospace;color:var(--ac2)}
-.tpl h3{margin-top:8px;min-height:2.6em}
-</style>
-<section class="sec" id="templates"><div class="w">
-<p class="lb">Templates</p>
-<h2 style="margin-top:10px">Up to 4 templates</h2>
-<p class="lede">Each template is designed once and reused across every page of that type.</p>
-<div class="tpl" id="tpl"></div>
-</div></section>
-
-<style>
-.tline{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
-.tline::before{content:"";position:absolute;left:24px;right:24px;top:9px;height:2px;background:linear-gradient(90deg,var(--ac),var(--tc))}
-.st{position:relative;padding-top:34px}
-.st::before{content:"";position:absolute;left:16px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
-.st:last-child::before{border-color:var(--tc)}
-.st .card{height:100%}
-.st h3{margin-top:6px}
-.ap{display:inline-block;margin-top:14px;padding:3px 10px;border-radius:99px;background:rgba(139,107,247,.12);color:var(--ac2);font-size:13px}
-@media(max-width:700px){.tline{grid-template-columns:1fr}.tline::before{left:9px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(var(--ac),var(--tc))}.st{padding:0 0 0 34px}.st::before{left:1px;top:4px}}
-</style>
-<section class="sec" id="timeline"><div class="w">
-<p class="lb">Timeline</p>
-<h2 style="margin-top:10px">Two weeks, design then development</h2>
-<p class="lede">Each week moves forward once the previous step is approved, so the timeline is subject to approvals.</p>
-<div class="tline">
-<div class="st"><div class="card"><span class="n">Week 1</span><h3>Design</h3><ul>
-<li>Desktop and mobile designs for all 4 templates</li>
-<li>Review with the TravelOCar team</li>
-<li>Revisions and final sign-off</li></ul><span class="ap">Design approval</span></div></div>
-<div class="st"><div class="card"><span class="n">Week 2</span><h3>Development</h3><ul>
-<li>Build of the approved templates</li>
-<li>Security configuration and booking engine backend*</li>
-<li>Testing, then launch</li></ul><span class="ap">Launch approval</span></div></div>
-</div>
-<p class="disc" style="margin-top:14px">*Subject to all required APIs being available.</p>
-</div></section>
-
-<style>
-.price{display:grid;align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:36px}
-.pc{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:28px}
-.pc.main{border-color:var(--ac);background:linear-gradient(180deg,rgba(139,107,247,.12),var(--s1) 60%)}
-.amt{font:500 clamp(34px,4vw,44px)/1 "DM Mono",monospace;margin:18px 0 6px;letter-spacing:-.02em}
-.per{color:var(--mu);font-size:14px}
-.pc ul{margin:18px 0 0;padding-left:18px;color:#CFCDD8;font-size:15px}
-.pc li{margin:6px 0}
-.disc{margin-top:8px;font-size:12px;color:var(--mu)}
-.opt{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);font:500 11px "DM Mono",monospace}.pc li::marker{color:var(--ac)}
-.mini{margin-top:22px;padding:16px 18px;border:1px solid var(--ln);border-radius:10px;background:rgba(10,10,12,.55)}
-.mini h4{margin:0 0 4px;font-size:15px;font-weight:600}
-.mini .per{font-size:13px;margin-bottom:8px}
-.mr{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--ln);font-size:14px}
-.mr span:last-child{font-family:"DM Mono",monospace}
-</style>
-<section class="sec" id="commercials"><div class="w">
-<p class="lb">Commercials</p>
-<h2 style="margin-top:10px">Investment</h2>
-<div class="price">
-<div class="pc main"><h3>Website revamp</h3><div class="amt">₹2,00,000</div><p class="per">One-time</p><ul>
-<li>Design and custom development of up to 4 templates</li>
-<li>Security configuration</li>
-<li>Booking engine backend setup*</li></ul>
-<p class="disc">*Subject to all required APIs being available.</p>
-<div class="mini"><h4>Images and creatives</h4><p class="per">Not included in the revamp. Billed separately, as needed.</p>
-<div class="mr"><span>Image</span><span>₹1,500 per image</span></div>
-<div class="mr"><span>Video</span><span>₹3,000 per video</span></div></div></div>
-<div class="pc"><h3>Technical maintenance retainer <span class="opt">Optional</span></h3><div class="amt">₹25,000</div><p class="per">Per month</p><ul>
-<li>Ongoing technical maintenance of the website after launch</li></ul><p class="per" style="margin-top:14px">Optional. Applies only if TravelOCar would like Troopod to handle the technical side of the website after launch.</p></div>
-</div>
-</div></section>
-
-<style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:36px}
-.steps .card h3{margin-top:8px}
-.steps .card p{margin-top:8px;color:#CFCDD8;font-size:15px}
-</style>
-<section class="sec" id="next"><div class="w">
-<p class="lb">Next steps</p>
-<h2 style="margin-top:10px">How we get started</h2>
-<div class="steps">
-<div class="card"><span class="n">Step 1</span><h3>Review</h3><p>TravelOCar shares feedback on this proposal.</p></div>
-<div class="card"><span class="n">Step 2</span><h3>Confirm scope</h3><p>We confirm the 4 templates and what each one covers.</p></div>
-<div class="card"><span class="n">Step 3</span><h3>Sign-off and access</h3><p>Proposal sign-off and access to the site and APIs.</p></div>
-<div class="card"><span class="n">Step 4</span><h3>Kick-off</h3><p>Week 1 design begins once the scope is signed off.</p></div>
-</div>
-</div></section>
-
-<style>
-.end{padding:56px 0 72px;border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
-.end .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
-.end b{color:var(--ink)}
-</style>
-<footer class="end"><div class="w"><span><b>Troopod</b> · Website revamp proposal for TravelOCar</span><span>prayrit.k@pushstart.in</span></div></footer>
-
-<script>{
-const T=[
-["Template 1","Home",["Booking bar for local, airport and outstation trips","Fleet, corporate services and proof of scale","Testimonials, app-like booking steps and FAQ"]],
-["Template 2","Corporate Car Rental",["Corporate services and account benefits","Sample monthly trip report and key figures","Proposal request form and certifications","City pages: Mumbai, Delhi, Pune, Chennai, Bangalore"]],
-["Template 3","Services",["Car rental, outstation, airport transfer and employee transportation pages","Fleet options and booking bar per service","Service-specific FAQs and inquiry"]],
-["Template 4","About Us, Contact Us and Blog",["About Us: company story, team and certifications","Contact Us: phone, WhatsApp and inquiry form","Blog: article listing and article page"]]];
-document.getElementById('tpl').innerHTML=T.map(t=>'<div class="card"><span class="n">'+t[0]+'</span><h3>'+t[1]+'</h3><ul>'+t[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
-}</script>
-<style>
-/* at a glance */
-.glance{background:linear-gradient(180deg,rgba(139,107,247,.12),var(--s1) 70%);border:1px solid var(--ln);border-radius:16px;padding:22px 24px;margin-top:36px}
-.glance .lb{margin-bottom:6px}
-.gl-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--ln)}
-.gl-row:first-of-type{border-top:0}
-.gl-k{color:var(--mu);font-size:14px}
-.gl-v{font:500 18px "DM Mono",monospace;text-align:right}
-.gl-v small{display:block;font:400 12px "DM Sans",sans-serif;color:var(--mu)}
-.gl-cta{display:block;margin-top:14px;text-align:center;padding:11px 16px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
-.gl-cta:hover{background:#7B5CF5}
-
-/* desktop */
-@media(min-width:1200px){
-  .w{max-width:1760px;padding:0 clamp(40px,4vw,80px)}
-  .top .w{height:68px}
-  .nav{gap:26px}
-  .nav a{font-size:15px}
-  html{scroll-padding-top:80px}
-  .hero{padding:110px 0 100px}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,.6fr);gap:72px;align-items:center}
-  .hero h1{font-size:clamp(52px,4.4vw,72px)}
-  .hero .lede{font-size:19px}
-  .glance{margin-top:0;padding:30px 32px}
-  .gl-v{font-size:21px}
-  .sec{padding:112px 0}
-  h2{font-size:clamp(36px,3.2vw,50px)}
-  h3{font-size:20px}
-  .lede{font-size:19px;max-width:80ch}
-  .vids{grid-template-columns:minmax(0,1fr) clamp(300px,19vw,380px);gap:48px;margin-top:44px}
-  .grid,.tpl,.price,.steps{gap:20px;margin-top:44px}
-  .card{padding:28px 30px}
-  .card ul,.pc ul{font-size:16px}
-  .tpl{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .price{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pc{padding:36px}
-  .amt{font-size:52px}
-  .tline{gap:20px}
-  .end{padding:64px 0 80px}
-}
-
-/* tablet */
-@media(max-width:1199px) and (min-width:761px){
-  .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tpl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .glance{max-width:520px}
-}
-
-/* mobile */
-@media(max-width:760px){
-  .w{padding:0 18px}
-  .top{position:sticky}
-  .top .w{height:54px;gap:14px}
-  .nav{gap:16px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:18px}
-  .nav a{font-size:13px}
-  html{scroll-padding-top:62px}
-  .hero{padding:44px 0 44px}
-  .co{gap:10px;margin-bottom:28px}
-  .co img{height:22px}
-  .co b{font-size:17px}
-  .co span{font-size:16px}
-  .hero h1{font-size:34px}
-  .lede{font-size:16px}
-  .meta{gap:6px 18px;font-size:13px}
-  .glance{padding:18px 18px;margin-top:28px}
-  .gl-v{font-size:16px}
-  .sec{padding:56px 0}
-  h2{font-size:27px}
-  .grid,.tpl,.price,.steps{gap:12px;margin-top:26px}
-  .card{padding:18px 20px}
-  .card ul,.pc ul{font-size:15px}
-  .tpl h3{min-height:0}
-  .vids{gap:18px;margin-top:24px}
-  .vids>div:last-child{max-width:230px}
-  .phone{border-radius:28px;padding:8px}
-  .phone video{border-radius:20px}
-  .pc{padding:22px 20px}
-  .amt{font-size:36px;margin:14px 0 4px}
-  .mini{padding:14px 14px}
-  .mr{font-size:13px}
-  .end{padding:40px 0 48px}
-  .end .w{flex-direction:column;align-items:flex-start;gap:6px}
-}
-</style>
+<script>
+  const sectionNames={welcome:'01 · Project Overview',brief:'02 · Understanding the Brief',design:'03 · Design Direction',scope:'04 · Scope of Work',indicap:'05 · Indicap Integration',templates:'06 · Templates',deliverables:'07 · Deliverables',team:'08 · Team & Resources',timeline:'09 · Timeline & Milestones',revisions:'10 · Revision Policy',commercials:'11 · Commercials',assets:'12 · Assets Required',nextsteps:'13 · Next Steps',tnc:'14 · Terms & Conditions'};
+  function show(id,el){
+    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+    document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    if(el)el.classList.add('on');
+    window.scrollTo(0,0);
+    const hint=document.getElementById('sectionHint'); if(hint)hint.textContent=sectionNames[id]||'';
+    document.querySelector('.sidebar').classList.remove('open');
+    document.getElementById('mobOverlay').classList.remove('open');
+    history.replaceState(null,'','#'+id);
+  }
+  function toggleSidebar(){document.querySelector('.sidebar').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open');}
+  const T=[
+    ["Template 1","Home",["Booking bar for local, airport and outstation trips","Fleet, corporate services and proof of scale","Testimonials, app-like booking steps and FAQ"]],
+    ["Template 2","Corporate Car Rental",["Corporate services and account benefits","Sample monthly trip report and key figures","Proposal request form and certifications","City pages: Mumbai, Delhi, Pune, Chennai, Bangalore"]],
+    ["Template 3","Services",["Car rental, outstation, airport transfer and employee transportation pages","Fleet options and booking bar per service","Service-specific FAQs and inquiry"]],
+    ["Template 4","About Us, Contact Us and Blog",["About Us: company story, team and certifications","Contact Us: phone, WhatsApp and inquiry form","Blog: article listing and article page"]]];
+  document.getElementById('tpl').innerHTML=T.map(t=>'<div class="card"><div class="card-label">'+t[0]+'</div><div class="card-title">'+t[1]+'</div><ul class="tl-list">'+t[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+  const start=location.hash.slice(1);
+  if(start&&document.getElementById(start)){const nav=[...document.querySelectorAll('.nav')].find(n=>n.getAttribute('onclick').includes("'"+start+"'"));show(start,nav);}
+</script>
 </body>
 </html>
